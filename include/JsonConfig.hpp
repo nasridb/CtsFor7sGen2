@@ -1,248 +1,201 @@
 #pragma once
- 
+
 #include "Json/json.h"
 #include "Config.hpp"
 #include "Logger.hpp"
-#include <stdexcept>
+#include <chrono>
+#include <fstream>
+#include <iterator>
+#include <thread>
 
-using namespace Config;
 using namespace qlib;
 
 class JsonConfig {
 private:
-    static constexpr const char* configPath = "/sdcard/Android/CTS/config.json";
-    static constexpr const char* modePath = "/sdcard/Android/CTS/mode.txt";
+    static constexpr const char* defaultConfigPath = "/sdcard/Android/ctsFor8sGen4/config.json";
+    static constexpr const char* defaultModePath = "/sdcard/Android/ctsFor8sGen4/mode.txt";
 
+    std::string configPath;
+    std::string modePath;
     Logger logger;
-    json_view_t json;
 
-    char buff[256];
-    char cluster [64];
-public:
-    SchedParam schedParam[4];
-    std::string mode;
-
-    void LoadConfig() {
-        ifstream file;
-        std::string temp; 
-        file.open(modePath);
-        if (!file.is_open()) { 
-            fprintf(stderr, "无法打开配置文件: %s\n", modePath);
-            return;
-        }
-
-        getline(file, temp);
-        mode = std::move(temp);
-
-        file.close();
-    }
-
-    bool switchConfig() const {
-        if (mode == "powersave" || mode == "balance" || mode == "performance" || mode == "fast") return true;
-        
-        return false;
-    }
-
-    bool readConfig() {
-        ifstream ifs(configPath, std::ios::binary);
-        if (!ifs) {
-            logger.Error("无法打开json配置文件");
+    bool readMode(std::string& mode) {
+        std::ifstream file(modePath);
+        if (!file.is_open()) {
+            logger.Error("无法打开模式配置文件: %s", modePath.c_str());
             return false;
         }
 
-        std::string text((std::istreambuf_iterator<char>(ifs)), std::istreambuf_iterator<char>());
-
-        int result = json::parse(&json, text.data(), text.data() + text.size());
-        if (result != 0) {
-            logger.Error("解析json配置文件失败 错误: %d", result);
-            return false; 
-        }
-
-        try {
-            Meta::name = json["meta"]["name"].get<string_t>();
-            Meta::version = json["meta"]["version"].get<int>();
-            Meta::author = json["meta"]["author"].get<string_t>();
-            Meta::loglevel = json["meta"]["loglevel"].get<string_t>();
-            
-            #if DEBUG_DURATION
-                logger.Debug("---------源信息---------");
-                logger.Info("名称: %s", Meta::name.c_str());
-                logger.Info("版本: %d", Meta::version);
-                logger.Info("作者: %s", Meta::author.c_str());
-                logger.Info("日志等级: %s", Meta::loglevel.c_str());
-                logger.Info("---------CPU簇---------");
-            #endif
-
-            for (int i = 0; i <= 3; i++) {
-                FastSnprintf(buff, sizeof(buff), "c%d", i);
-                if (json["Policy"][buff].get<int>() == 255) continue;
-                Policy::CpuPolicy[i] = json["Policy"][buff].get<int>();
-                #if DEBUG_DURATION
-                    logger.Debug("CPU簇 %d 的值为: %d", i, Policy::CpuPolicy[i]);
-                #endif
-            }
-        } catch (const qlib::exception& e) {
-            logger.Error("Meta节点异常 错误消息: %d", e.what());
-        }
-
-        try {
-            #if DEBUG_DURATION
-                logger.Debug("---------附加功能---------");
-            #endif 
-
-            auto& Cpuset = json["Function"]["Cpuset"];
-            Cpuset::enable = Cpuset["enable"].get<bool>();
-            Cpuset::top_app = Cpuset["top_app"].get<string_t>();
-            Cpuset::foreground = Cpuset["foreground"].get<string_t>();
-            Cpuset::background = Cpuset["background"].get<string_t>();
-            Cpuset::system_background = Cpuset["system_background"].get<string_t>();
-            Cpuset::restricted = Cpuset["restricted"].get<string_t>();
-
-            #if DEBUG_DURATION
-                logger.Debug("Cpuset 开关: %s", Cpuset::enable ? "开启" : "关闭");
-                logger.Debug("top_app: %s", Cpuset::top_app.c_str());
-                logger.Debug("foreground: %s", Cpuset::foreground.c_str());
-                logger.Debug("background: %s", Cpuset::background.c_str());
-                logger.Debug("system_background: %s", Cpuset::system_background.c_str());
-                logger.Debug("restricted: %s", Cpuset::restricted.c_str());
-            #endif
-
-            auto& LaunchBoost = json["Function"]["LaunchBoost"];
-            LaunchBoost::enable = LaunchBoost["enable"].get<bool>();
-            LaunchBoost::boost_rate_limit_ms = LaunchBoost["boost_rate_limit_ms"].get<int>();
-            for (int i = 0; i <= 3; i++) {
-                FastSnprintf(buff, sizeof(buff), "c%d", i);
-                auto& BoostFreq = LaunchBoost::BoostFreq[i] = LaunchBoost["BoostFreq"][buff].get<string_t>();
-                if (BoostFreq.empty()) continue;
-        
-                #if DEBUG_DURATION
-                    logger.Debug("LaunchBoost开关: %s", LaunchBoost::enable ? "开启" : "关闭");
-                    logger.Debug("LaunchBoost升频持续时间: %d", LaunchBoost::boost_rate_limit_ms);
-                    logger.Debug("LaunchBoost频率: %s", LaunchBoost::BoostFreq[i].c_str());
-                #endif
-            }
-
-            auto& officialMode = json["Function"]["OfficialMode"];
-            OfficialMode::enable = officialMode["enable"].get<bool>();
-            #if DEBUG_DURATION
-                logger.Debug("OfficialMode 开关: %s", OfficialMode::enable ? "开启" : "关闭"); 
-            #endif
-            
-            auto& LoadBalancing = json["Function"]["LoadBalancing"];
-            LoadBanlace::enable = LoadBalancing["enable"].get<bool>();
-
-            #if DEBUG_DURATION
-                logger.Debug("LoadBalancing 开关: %s", LoadBanlace::enable ? "开启" : "关闭"); 
-            #endif
-
-            auto& DisableGpuBoost = json["Function"]["DisableGpuBoost"];
-            DisableGpuBoost::enable = DisableGpuBoost["enable"].get<bool>();
-
-            #if DEBUG_DURATION
-                logger.Debug("DisableGpuBoost 开关: %s", DisableGpuBoost::enable ? "开启" : "关闭");
-            #endif
-
-            auto& Scheduler = json["Function"]["Scheduler"];
-            Scheduler::enable = Scheduler["enable"].get<bool>();
-            Scheduler::Sched_energy_aware = Scheduler["sched_energy_aware"].get<bool>();
-            Scheduler::Sched_schedstats = Scheduler["sched_schedstats"].get<bool>();
-            Scheduler::Sched_latency_ns = Scheduler["sched_latency_ns"].get<string_t>();
-            Scheduler::Sched_migration_cost_ns = Scheduler["sched_migration_cost_ns"].get<string_t>();
-            Scheduler::Sched_min_granularity_ns = Scheduler["sched_min_granularity_ns"].get<string_t>();
-            Scheduler::Sched_wakeup_granularity_ns = Scheduler["sched_wakeup_granularity_ns"].get<string_t>();
-            Scheduler::Sched_nr_migrate = Scheduler["sched_nr_migrate"].get<string_t>();
-            Scheduler::Sched_util_clamp_min = Scheduler["sched_util_clamp_min"].get<string_t>();
-            Scheduler::Sched_util_clamp_max = Scheduler["sched_util_clamp_max"].get<string_t>();
-
-            #if DEBUG_DURATION
-                logger.Debug("Scheduler 总开关: %s", Scheduler::enable ? "开启" : "关闭");
-                logger.Debug("Sched_energy_aware: %s", Scheduler::Sched_energy_aware ? "true" : "false");
-                logger.Debug("Sched_schedstats: %s", Scheduler::Sched_schedstats ? "true" : "false");
-                logger.Debug("Sched_latency_ns: %s", Scheduler::Sched_latency_ns.c_str());
-                logger.Debug("Sched_migration_cost_ns: %s", Scheduler::Sched_migration_cost_ns.c_str());
-                logger.Debug("Sched_min_granularity_ns: %s", Scheduler::Sched_min_granularity_ns.c_str());
-                logger.Debug("Sched_wakeup_granularity_ns: %s", Scheduler::Sched_wakeup_granularity_ns.c_str());
-                logger.Debug("Sched_nr_migrate: %s", Scheduler::Sched_nr_migrate.c_str());
-                logger.Debug("Sched_util_clamp_min: %s", Scheduler::Sched_util_clamp_min.c_str());
-                logger.Debug("Sched_util_clamp_max: %s", Scheduler::Sched_util_clamp_max.c_str());
-            #endif
-        } catch (const qlib::exception& e) {
-            logger.Error("Function节点异常 错误消息: %d", e.what());
-        }
-
-        LoadConfig();
-
-        if (mode.empty()) {
-            logger.Error("情景模式为空 无法读取数据");
-            return false;
-        }
-        
-        if (!switchConfig()) {
+        std::getline(file, mode);
+        if (mode != "powersave" && mode != "balance" &&
+            mode != "performance" && mode != "fast") {
             logger.Error("情景模式异常 当前情景模式: %s", mode.c_str());
             return false;
         }
-        
+        return true;
+    }
+
+public:
+    explicit JsonConfig(const char* config = defaultConfigPath,
+                        const char* mode = defaultModePath)
+        : configPath(config), modePath(mode) {}
+
+    bool readConfig(Config::ConfigSnapshot& output) {
+        constexpr int maxAttempts = 5;
+        json_t parsed;
+        int result = 0;
+
+        for (int attempt = 1; attempt <= maxAttempts; ++attempt) {
+            std::ifstream file(configPath, std::ios::binary);
+            if (!file) {
+                logger.Error("无法打开json配置文件: %s", configPath.c_str());
+                return false;
+            }
+
+            std::string text((std::istreambuf_iterator<char>(file)),
+                             std::istreambuf_iterator<char>());
+            json_t candidateJson;
+            result = json::parse(&candidateJson, text.data(), text.data() + text.size());
+            if (result == 0) {
+                parsed = std::move(candidateJson);
+                break;
+            }
+            if (attempt < maxAttempts) {
+                std::this_thread::sleep_for(std::chrono::milliseconds(50));
+            }
+        }
+
+        if (result != 0) {
+            logger.Error("解析json配置文件失败 已重试%d次 错误: %d", maxAttempts, result);
+            return false;
+        }
+
+        Config::ConfigSnapshot candidate;
+        if (!readMode(candidate.mode)) return false;
+
+        const char* section = "meta";
+        char key[32];
+        char cluster[16];
+
         try {
-            #if DEBUG_DURATION
-                logger.Debug("当前性能模式: %s", mode.c_str());
-            #endif
+            candidate.meta.name = parsed["meta"]["name"].get<string_t>();
+            candidate.meta.version = parsed["meta"]["version"].get<int>();
+            candidate.meta.author = parsed["meta"]["author"].get<string_t>();
+            candidate.meta.loglevel = parsed["meta"]["loglevel"].get<string_t>();
 
-            auto& Switch = json["Switch"][mode.c_str()];
-            for (int i = 0; i <= 3; i++) {
-                FastSnprintf(buff, sizeof(buff), "c%d", i);
-                auto& MinFreq = Performances::MinFreq[i] = Switch["MinFreq"][buff].get<string_t>();
-                auto& MaxFreq = Performances::MaxFreq[i] = Switch["MaxFreq"][buff].get<string_t>();
-                auto& CpuGovernor = Performances::CpuGovernor[i] = Switch["governor"][buff].get<string_t>();
-                if (MinFreq.empty() || MaxFreq.empty() || CpuGovernor.empty()) continue;
-                #if DEBUG_DURATION
-                    logger.Debug("CPU簇: %d 最小频率: %s 最大频率: %s 调速器: %s", 
-                        Policy::CpuPolicy[i], Performances::MinFreq[i].c_str(), 
-                            Performances::MaxFreq[i].c_str(), Performances::CpuGovernor[i].c_str());
-                #endif
+            section = "Policy";
+            for (int i = 0; i < 4; ++i) {
+                FastSnprintf(key, sizeof(key), "c%d", i);
+                const int policy = parsed["Policy"][key].get<int>();
+                if (policy != 255 && (policy < 0 || policy > 31)) {
+                    logger.Error("Policy.%s 超出有效范围: %d", key, policy);
+                    return false;
+                }
+                candidate.policy.cpuPolicy[i] = policy == 255 ? -1 : policy;
             }
 
-            #if DEBUG_DURATION
-                logger.Debug("---------核心管理---------");
-            #endif
+            section = "Function.Cpuset";
+            auto& cpusetJson = parsed["Function"]["Cpuset"];
+            auto& cpuset = candidate.function.cpuset;
+            cpuset.enable = cpusetJson["enable"].get<bool>();
+            cpuset.topApp = cpusetJson["top_app"].get<string_t>();
+            cpuset.foreground = cpusetJson["foreground"].get<string_t>();
+            cpuset.background = cpusetJson["background"].get<string_t>();
+            cpuset.systemBackground = cpusetJson["system_background"].get<string_t>();
+            cpuset.restricted = cpusetJson["restricted"].get<string_t>();
 
-            for (int i = 0; i <= 7; i++) {
-                FastSnprintf(buff, sizeof(buff), "Core%d", i);
-                Performances::Online[i] = Switch["CoreOnline"][buff].get<int>();
-
-                #if DEBUG_DURATION
-                    logger.Debug("核心: %d %s", i, Performances::Online[i] ? "开启" : "关闭");
-                #endif
+            section = "Function.LaunchBoost";
+            auto& boostJson = parsed["Function"]["LaunchBoost"];
+            auto& boost = candidate.function.launchBoost;
+            boost.enable = boostJson["enable"].get<bool>();
+            boost.durationMs = boostJson["boost_rate_limit_ms"].get<int>();
+            if (boost.enable && (boost.durationMs <= 0 || boost.durationMs > 5000)) {
+                logger.Error("LaunchBoost持续时间超出有效范围: %dms", boost.durationMs);
+                return false;
             }
-
-            #if DEBUG_DURATION
-                logger.Debug("---------调速器参数---------");
-            #endif 
-            
-            for (int i = 0; i <= 3; i++) {
-                FastSnprintf(cluster, sizeof(cluster), "c%d", i);
-                for (int j = 1; j <= 12; j++) {
-                    FastSnprintf(buff, sizeof(buff), "Path%d", j);
-                    auto name = Switch["SchedParam"][cluster][buff].get<string_t>();
-                    if(name.empty()) continue;
-
-                    FastSnprintf(buff, sizeof(buff), "value%d", j);
-                    auto value = Switch["SchedParam"][cluster][buff].get<string_t>();
-                    if (value.empty()) continue;
-
-                    schedParam[i].Name[j] = name;
-                    schedParam[i].Value[j] = value;
-
-                    #if DEBUG_DURATION
-                        logger.Debug("CPU簇: %d 调速器参数: %d 名称: %s 值: %s", 
-                            Policy::CpuPolicy[i], j, schedParam[i].Name[j].c_str(), 
-                                schedParam[i].Value[j].c_str());
-                    #endif
+            for (int i = 0; i < 4; ++i) {
+                FastSnprintf(key, sizeof(key), "c%d", i);
+                boost.boostFreq[i] = boostJson["BoostFreq"][key].get<string_t>();
+                if (boost.enable && candidate.policy.cpuPolicy[i] >= 0 && boost.boostFreq[i].empty()) {
+                    logger.Error("LaunchBoost.BoostFreq.%s 不能为空", key);
+                    return false;
                 }
             }
-        } catch (const qlib::exception& e) {
-            logger.Error("情景模式异常 错误消息: %d", e.what());
+
+            candidate.function.officialMode = parsed["Function"]["OfficialMode"]["enable"].get<bool>();
+            candidate.function.loadBalancing = parsed["Function"]["LoadBalancing"]["enable"].get<bool>();
+            candidate.function.disableGpuBoost = parsed["Function"]["DisableGpuBoost"]["enable"].get<bool>();
+
+            section = "Function.Scheduler";
+            auto& schedulerJson = parsed["Function"]["Scheduler"];
+            auto& scheduler = candidate.function.scheduler;
+            scheduler.enable = schedulerJson["enable"].get<bool>();
+            scheduler.energyAware = schedulerJson["sched_energy_aware"].get<bool>();
+            scheduler.schedstats = schedulerJson["sched_schedstats"].get<bool>();
+            scheduler.latencyNs = schedulerJson["sched_latency_ns"].get<string_t>();
+            scheduler.migrationCostNs = schedulerJson["sched_migration_cost_ns"].get<string_t>();
+            scheduler.minGranularityNs = schedulerJson["sched_min_granularity_ns"].get<string_t>();
+            scheduler.wakeupGranularityNs = schedulerJson["sched_wakeup_granularity_ns"].get<string_t>();
+            scheduler.nrMigrate = schedulerJson["sched_nr_migrate"].get<string_t>();
+            scheduler.utilClampMin = schedulerJson["sched_util_clamp_min"].get<string_t>();
+            scheduler.utilClampMax = schedulerJson["sched_util_clamp_max"].get<string_t>();
+
+            section = "Function.Uclamp";
+            auto& uclampJson = parsed["Function"]["Uclamp"];
+            if (!uclampJson.empty()) {
+                auto& uclamp = candidate.function.uclamp;
+                uclamp.enable = uclampJson["enable"].get<bool>();
+                uclamp.topAppMin = uclampJson["top_app_min"].get<string_t>();
+                uclamp.topAppMax = uclampJson["top_app_max"].get<string_t>();
+                uclamp.backgroundMin = uclampJson["background_min"].get<string_t>();
+                uclamp.backgroundMax = uclampJson["background_max"].get<string_t>();
+                uclamp.systemBackgroundMin = uclampJson["system_background_min"].get<string_t>();
+                uclamp.systemBackgroundMax = uclampJson["system_background_max"].get<string_t>();
+            }
+
+            section = "Switch";
+            auto& modeJson = parsed["Switch"][candidate.mode.c_str()];
+            for (int i = 0; i < 4; ++i) {
+                FastSnprintf(key, sizeof(key), "c%d", i);
+                candidate.performance.minFreq[i] = modeJson["MinFreq"][key].get<string_t>();
+                candidate.performance.maxFreq[i] = modeJson["MaxFreq"][key].get<string_t>();
+                candidate.performance.governor[i] = modeJson["governor"][key].get<string_t>();
+                if (candidate.policy.cpuPolicy[i] >= 0 &&
+                    (candidate.performance.minFreq[i].empty() ||
+                     candidate.performance.maxFreq[i].empty() ||
+                     candidate.performance.governor[i].empty())) {
+                    logger.Error("Switch.%s CPU簇%s配置不完整", candidate.mode.c_str(), key);
+                    return false;
+                }
+            }
+
+            for (int i = 0; i < 8; ++i) {
+                FastSnprintf(key, sizeof(key), "Core%d", i);
+                const int online = modeJson["CoreOnline"][key].get<int>();
+                if (online != 0 && online != 1) {
+                    logger.Error("Switch.%s.CoreOnline.%s 只能为0或1", candidate.mode.c_str(), key);
+                    return false;
+                }
+                candidate.performance.online[i] = online;
+            }
+
+            for (int i = 0; i < 4; ++i) {
+                FastSnprintf(cluster, sizeof(cluster), "c%d", i);
+                for (int j = 1; j <= 12; ++j) {
+                    FastSnprintf(key, sizeof(key), "Path%d", j);
+                    candidate.schedParam[i].name[j] =
+                        modeJson["SchedParam"][cluster][key].get<string_t>();
+                    FastSnprintf(key, sizeof(key), "value%d", j);
+                    candidate.schedParam[i].value[j] =
+                        modeJson["SchedParam"][cluster][key].get<string_t>();
+                }
+            }
+        } catch (const qlib::exception& error) {
+            logger.Error("配置节点%s异常 错误消息: %d", section, error.what());
+            return false;
         }
-        
+
+        output = std::move(candidate);
         return true;
     }
 };

@@ -1,0 +1,158 @@
+===== /sys/class/kgsl =====
+total 0
+drwxr-xr-x   2 root root 0 2026-08-13 17:17 .
+drwxr-xr-x 147 root root 0 1970-02-17 15:46 ..
+lrwxrwxrwx   1 root root 0 2026-08-13 17:26 kgsl -> ../../devices/virtual/kgsl/kgsl
+lrwxrwxrwx   1 root root 0 2026-08-13 17:17 kgsl-3d0 -> ../../devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0
+
+===== /sys/kernel/gpu =====
+total 0
+drwxr-xr-x  2 root root    0 2026-08-13 17:28 .
+drwxr-xr-x 38 root root    0 1970-02-17 15:46 ..
+-r--r--r--  1 root root 4096 2026-08-13 17:28 gpu_busy
+-r--r--r--  1 root root 4096 2026-08-13 17:28 gpu_clock
+-r--r--r--  1 root root 4096 2026-08-13 17:28 gpu_freq_table
+-rw-r--r--  1 root root 4096 2026-08-13 17:28 gpu_max_clock
+-rw-r--r--  1 root root 4096 2026-08-13 17:28 gpu_min_clock
+-r--r--r--  1 root root 4096 2026-08-13 17:28 gpu_model
+-r--r--r--  1 root root 4096 2026-08-13 17:28 gpu_tmu
+
+===== kgsl-3d0 =====
+lrwxrwxrwx 1 root root 0 2026-08-13 17:17 /sys/class/kgsl/kgsl-3d0 -> ../../devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0
+
+===== devfreq =====
+total 0
+drwxr-xr-x   2 root root 0 2026-08-13 17:26 .
+drwxr-xr-x 147 root root 0 1970-02-17 15:46 ..
+lrwxrwxrwx   1 root root 0 2026-08-13 17:26 3d00000.qcom,kgsl-3d0 -> ../../devices/platform/soc/3d00000.qcom,kgsl-3d0/devfreq/3d00000.qcom,kgsl-3d0
+lrwxrwxrwx   1 root root 0 2026-08-13 17:26 kgsl-busmon -> ../../devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl-busmon/devfreq/kgsl-busmon
+
+===== adreno / gpu search =====
+/sys/devices/platform/soc/10900000.tpdm/coresight-tpdm-gpu
+/sys/devices/platform/soc/3da0000.kgsl-smmu
+/sys/devices/platform/soc/3da0000.kgsl-smmu/3de8000.gpu_qtb
+/sys/devices/platform/soc/10902000.funnel/coresight-funnel-gfx_dl
+/sys/devices/platform/soc/3da0000.qcom,kgsl-iommu
+/sys/devices/platform/soc/3da0000.qcom,kgsl-iommu/3da0000.qcom,kgsl-iommu:gfx3d_user
+/sys/devices/platform/soc/3da0000.qcom,kgsl-iommu/3da0000.qcom,kgsl-iommu:gfx3d_secure
+/sys/devices/platform/soc/3da0000.qcom,kgsl-iommu/3da0000.qcom,kgsl-iommu:gfx3d_lpac
+/sys/devices/platform/soc/3d37000.qcom,gmu
+/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0
+/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl-busmon
+/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl
+
+===== gpucc / gfx search =====
+/sys/kernel/tracing/events/kgsl
+/sys/kernel/tracing/events/kgsl/kgsl_a5xx_irq_status
+/sys/kernel/tracing/events/kgsl/kgsl_gen7_irq_status
+/sys/kernel/tracing/events/kgsl/kgsl_gen8_irq_status
+/sys/kernel/tracing/events/kgsl/kgsl_issueibcmds
+/sys/kernel/tracing/events/kgsl/kgsl_readtimestamp
+/sys/kernel/tracing/events/kgsl/kgsl_waittimestamp_entry
+/sys/kernel/tracing/events/kgsl/kgsl_waittimestamp_exit
+/sys/kernel/tracing/events/kgsl/kgsl_irq
+/sys/kernel/tracing/events/kgsl/kgsl_bus
+/sys/kernel/tracing/events/kgsl/kgsl_rail
+/sys/kernel/tracing/events/kgsl/kgsl_clk
+/sys/kernel/tracing/events/kgsl/kgsl_gmu_pwrlevel
+/sys/kernel/tracing/events/kgsl/kgsl_pwrlevel
+/sys/kernel/tracing/events/kgsl/kgsl_gpu_frequency
+/sys/kernel/tracing/events/kgsl/kgsl_buslevel
+/sys/kernel/tracing/events/kgsl/kgsl_gpubusy
+/sys/kernel/tracing/events/kgsl/kgsl_pwrstats
+/sys/kernel/tracing/events/kgsl/kgsl_pwr_set_state
+/sys/kernel/tracing/events/kgsl/kgsl_pwr_request_state
+/sys/kernel/tracing/events/kgsl/kgsl_mem_alloc
+/sys/kernel/tracing/events/kgsl/kgsl_mem_mmap
+/sys/kernel/tracing/events/kgsl/kgsl_mem_unmapped_area_collision
+/sys/kernel/tracing/events/kgsl/kgsl_mem_map
+/sys/kernel/tracing/events/kgsl/kgsl_mem_free
+/sys/kernel/tracing/events/kgsl/kgsl_mem_sync_cache
+/sys/kernel/tracing/events/kgsl/kgsl_mem_add_bind_range
+/sys/kernel/tracing/events/kgsl/kgsl_mem_remove_bind_range
+/sys/kernel/tracing/events/kgsl/kgsl_mem_sync_full_cache
+/sys/kernel/tracing/events/kgsl/kgsl_mem_timestamp_queue
+/sys/kernel/tracing/events/kgsl/kgsl_mem_timestamp_free
+/sys/kernel/tracing/events/kgsl/kgsl_context_create
+/sys/kernel/tracing/events/kgsl/kgsl_context_detach
+/sys/kernel/tracing/events/kgsl/kgsl_context_destroy
+/sys/kernel/tracing/events/kgsl/kgsl_user_pwrlevel_constraint
+/sys/kernel/tracing/events/kgsl/kgsl_constraint
+/sys/kernel/tracing/events/kgsl/kgsl_mmu_pagefault
+/sys/kernel/tracing/events/kgsl/kgsl_regwrite
+/sys/kernel/tracing/events/kgsl/kgsl_register_event
+/sys/kernel/tracing/events/kgsl/kgsl_fire_event
+/sys/kernel/tracing/events/kgsl/kgsl_active_count
+/sys/kernel/tracing/events/kgsl/kgsl_pagetable_destroy
+/sys/kernel/tracing/events/kgsl/kgsl_msg
+/sys/kernel/tracing/events/kgsl/kgsl_clock_throttling
+/sys/kernel/tracing/events/kgsl/kgsl_bcl_clock_throttling
+/sys/kernel/tracing/events/kgsl/kgsl_gmu_oob_set
+/sys/kernel/tracing/events/kgsl/kgsl_gmu_oob_clear
+/sys/kernel/tracing/events/kgsl/kgsl_hfi_send
+/sys/kernel/tracing/events/kgsl/kgsl_hfi_receive
+/sys/kernel/tracing/events/kgsl/kgsl_timeline_alloc
+/sys/kernel/tracing/events/kgsl/kgsl_timeline_destroy
+/sys/kernel/tracing/events/kgsl/kgsl_timeline_signal
+/sys/kernel/tracing/events/kgsl/kgsl_timeline_fence_alloc
+/sys/kernel/tracing/events/kgsl/kgsl_timeline_fence_release
+/sys/kernel/tracing/events/kgsl/kgsl_timeline_wait
+/sys/kernel/tracing/events/kgsl/kgsl_aux_command
+/sys/kernel/tracing/events/kgsl/kgsl_drawobj_timeline
+/sys/kernel/tracing/events/kgsl/kgsl_thermal_constraint
+/sys/kernel/tracing/events/kgsl/kgsl_pool_add_page
+/sys/kernel/tracing/events/kgsl/kgsl_pool_get_page
+/sys/kernel/tracing/events/kgsl/kgsl_pool_alloc_page_system
+/sys/kernel/tracing/events/kgsl/kgsl_pool_try_page_lower
+/sys/kernel/tracing/events/kgsl/kgsl_pool_free_page
+/sys/kernel/tracing/events/kgsl/kgsl_reclaim_memdesc
+/sys/kernel/tracing/events/kgsl/kgsl_reclaim_process
+/sys/kernel/slab/kgsl_event
+/sys/kernel/slab/kgsl_iommu_addr_entry
+/sys/kernel/slab/kgsl_memobj_node
+/sys/kernel/slab/kgsl_pool_page_entry
+/sys/kernel/va-minidump/KGSL
+/sys/class/kgsl
+/sys/devices/platform/soc/3da0000.kgsl-smmu
+/sys/devices/platform/soc/3da0000.qcom,kgsl-iommu
+/sys/devices/platform/soc/3da0000.qcom,kgsl-iommu/3da0000.qcom,kgsl-iommu:gfx3d_user
+/sys/devices/platform/soc/3da0000.qcom,kgsl-iommu/3da0000.qcom,kgsl-iommu:gfx3d_secure
+/sys/devices/platform/soc/3da0000.qcom,kgsl-iommu/3da0000.qcom,kgsl-iommu:gfx3d_lpac
+/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0
+/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl-busmon
+/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl
+/sys/devices/virtual/devlink/platform:24100000.interconnect--platform:3d00000.qcom,kgsl-3d0
+/sys/devices/virtual/devlink/platform:3da0000.kgsl-smmu--platform:3da0000.qcom,kgsl-iommu:gfx3d_secure
+/sys/devices/virtual/devlink/platform:3d90000.clock-controller--platform:3d00000.qcom,kgsl-3d0
+/sys/devices/virtual/devlink/platform:3d90000.clock-controller--platform:3da0000.kgsl-smmu
+/sys/devices/virtual/devlink/platform:221c8000.qfprom--platform:3d00000.qcom,kgsl-3d0
+/sys/devices/virtual/devlink/platform:c300000.power-controller--platform:3d00000.qcom,kgsl-3d0
+/sys/devices/virtual/devlink/platform:100000.clock-controller--platform:3d00000.qcom,kgsl-3d0
+/sys/devices/virtual/devlink/platform:3da0000.kgsl-smmu--platform:3da0000.qcom,kgsl-iommu:gfx3d_user
+/sys/devices/virtual/devlink/platform:24100000.interconnect--platform:3da0000.kgsl-smmu
+/sys/devices/virtual/devlink/platform:3da0000.kgsl-smmu--platform:3da0000.qcom,kgsl-iommu:gfx3d_lpac
+/sys/devices/virtual/devlink/platform:3da0000.qcom,kgsl-iommu:gfx3d_user--platform:3d00000.qcom,kgsl-3d0
+/sys/devices/virtual/devlink/platform:soc:interconnect@1--platform:3da0000.kgsl-smmu
+/sys/devices/virtual/devlink/platform:soc:interconnect@1--platform:3d00000.qcom,kgsl-3d0
+/sys/devices/virtual/devlink/platform:3da0000.kgsl-smmu--platform:3d37000.qcom,gmu
+/sys/devices/virtual/devlink/platform:3d90000.clock-controller--platform:3da0000.qcom,kgsl-iommu
+/sys/devices/virtual/kgsl
+/sys/devices/virtual/kgsl/kgsl
+/sys/devices/virtual/workqueue/kgsl-workqueue
+/sys/bus/platform/drivers/kgsl-3d
+/sys/bus/platform/drivers/kgsl-iommu
+/sys/firmware/devicetree/base/soc/qcom,kgsl-iommu@3da0000
+
+===== ro.hardware.gpu =====
+
+[graphics.gpu.profiler.support]: [true]
+[init.svc.gpu]: [running]
+[init.svc_debug_pid.gpu]: [2168]
+[persist.miui.gpu.partition.enable]: [true]
+[persist.sys.computility.gpulevel]: [5]
+[ro.boot.vendor.qspa.gpu]: [enabled]
+[ro.boottime.gpu]: [6829565568]
+[ro.gfx.driver.1]: [com.qualcomm.qti.gpudrivers.sun.api35]
+[ro.hardware.egl]: [adreno]
+[ro.hardware.vulkan]: [adreno]
+[vendor.display.enable_hdr10_gpu_target]: [0]

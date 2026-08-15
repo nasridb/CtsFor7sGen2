@@ -1,0 +1,240 @@
+===== PERFORMANCE PROCESSES =====
+root            19     2          0      0 rcu_boost_kthread   0 S [rcub/0]
+root           136     2          0      0 fboost_run          0 S [fboost_thread]
+root           137     2          0      0 events_notify_userspace 0 S [msm_perf:events_notify]
+root           147     2          0      0 worker_thread       0 I [kworker/u16:4-mi_sched]
+root           966     2          0      0 worker_thread       0 I [kworker/2:29-events_power_efficient]
+root           969     2          0      0 rescuer_thread      0 I [kworker/R-perfm]
+system        1034     1   10963200   6596 binder_thread_read  0 S android.hardware.security.keymint-service-qti
+system        1037     1   10902640   5784 binder_thread_read  0 S vendor.qti.hardware.qseecom@1.0-service
+system        1071     1   10924028   5868 binder_thread_read  0 S hypsys_vendor
+root          1094     1   10894512   5876 binder_thread_read  0 S android.hardware.boot-service.qti
+vendor_nxp_strongbox 1102 1 10909824  7096 binder_thread_read  0 S android.hardware.security.keymint-service.strongbox-nxp
+root          1183     2          0      0 kthread_worker_fn   0 S [kgsl_hwsched]
+root          1624     1   11018668   6024 binder_thread_read  0 S vendor.xiaomi.hardware.mimd2-service
+root          1725     1   12510776   7004 sigsuspend          0 S mi_thermald
+bluetooth     1810     1   11416344   6996 binder_thread_read  0 S android.hardware.bluetooth@aidl-service-qti
+system        1823     1   10848832   6400 do_epoll_wait       0 S android.hardware.health-service.qti
+system        1828     1   10924396   5748 binder_thread_read  0 S android.hardware.power-service
+system        1829     1   11123836   7008 binder_thread_read  0 S android.hardware.secure_element-service.qti
+root          1838     1   10928312   6016 binder_thread_read  0 S android.hardware.thermal-service.qti
+system        1843     1   10833064   5764 binder_thread_read  0 S android.hardware.usb-service.qti
+system        1844     1   10907476   5904 binder_thread_read  0 S android.hardware.usb.gadget-service.qti
+audioserver   1846     1   12329992  17524 binder_thread_read  0 S audiohalservice.qti
+media         1851     1   11009208   7160 binder_thread_read  0 S vendor.dolby.dms.service
+nobody        1853     1   10808644   5844 binder_thread_read  0 S vendor.qti.hardware.memtrack-service
+system        1858     1   11047752   6880 binder_thread_read  0 S poweropt-service
+mediacodec    1892     1   11206572   9644 binder_thread_read  0 S vendor.dolby.media.c2-default-service-dax
+root          1895     1   10908340   5776 binder_thread_read  0 S vendor.qti.MemHal-service
+cameraserver  1906     1   15460628  61036 binder_thread_read  0 S vendor.qti.camera.provider-service_64
+system        1914     1   10887020   5916 binder_thread_read  0 S vendor.qti.hardware.capabilityconfigstore-service
+system        1917     1   11039760  10512 binder_thread_read  0 S vendor.qti.hardware.display.allocator-service
+system        1921     1   11943684  24180 binder_thread_read  0 S vendor.qti.hardware.display.composer-service
+system        1928     1   11030016   6140 futex_wait_queue    0 S vendor.qti.hardware.minkipcbinder@1.0-service
+root          1932     1   11929816  12316 binder_thread_read  0 S vendor.qti.hardware.perf2-hal-service
+system        1933     1   10904168   6236 binder_thread_read  0 S vendor.qti.hardware.secureprocessor
+system        1936     1   10842932   6244 binder_thread_read  0 S vendor.qti.hardware.sensorscalibrate-service
+system        1937     1   10882772   6544 binder_thread_read  0 S vendor.qti.hardware.servicetrackeraidl-service
+system        1948     1   10945176   6272 binder_thread_read  0 S vendor.qti.hardware.trustedui-aidl-service-qti
+system        1958     1   10911364   5728 binder_thread_read  0 S vendor.qti.qspa-service
+system        1959     1   10836716   6508 binder_thread_read  0 S vendor.qti.qspmhal-service
+system        1961     1   10880520   6028 binder_thread_read  0 S vendor.qti.sla.service@2.0-service
+system        1965     1   10818512   6020 binder_thread_read  0 S vendor.qti.syshealthmon-service
+root          1966     1   10867572   5892 binder_thread_read  0 S vendor.xiaomi.aidl.minet@1.0-service
+system        1973     1   10849772   5904 binder_thread_read  0 S vendor.xiaomi.aidl.miwill@1.0-service
+root          1974     1   10876704   5952 binder_thread_read  0 S vendor.xiaomi.hardware.batteryantiaging-service
+root          1975     1   10892052   5896 binder_thread_read  0 S vendor.xiaomi.hardware.cld_aidl-service
+system        1988     1   11325672   8488 binder_thread_read  0 S vendor.xiaomi.hardware.displayfeature_aidl-service
+root          1990     1   10896948   5884 binder_thread_read  0 S vendor.xiaomi.hardware.fbo-service
+system        2002     1   10908540   6284 binder_thread_read  0 S vendor.xiaomi.hardware.micharge-service
+root          2010     1   10861764   6332 binder_thread_read  0 S vendor.xiaomi.hardware.miperf2-service
+root          2011     1   10869560   5780 binder_thread_read  0 S vendor.xiaomi.hardware.swap-service
+mediacodec    2012     1   11054060   9816 binder_thread_read  0 S vendor.xiaomi.hardware.videoservice-service
+radio         2014     1   10864296   5992 binder_thread_read  0 S vendor.xiaomi.modem.qms@1.0-service
+gps           2016     1   11466328  11932 binder_thread_read  0 S android.hardware.gnss-aidl-service-qti
+vendor_nxp_weaver 2017 1   10879020   6028 binder_thread_read  0 S android.hardware.weaver-service.nxp-qti
+system        2032     1   10860004   5516 binder_thread_read  0 S vendor.qti.hardware.lights.service
+root          2044     1   10938792   5764 binder_thread_read  0 S vendor.xiaomi.hardware.otrpagent@2.0-service
+system        2049     1   10962692   6712 binder_thread_read  0 S vendor.xiaomi.hardware.vibratorfeature.service
+system        2059     1   11244940   8308 binder_thread_read  0 S vendor.xiaomi.hw.touchfeature-service
+vendor_rfs    2216     1   10810112   3852 do_sys_poll         0 S tftp_server
+root          2454     1   10999156   4936 binder_thread_read  0 S vendor.qti.qvirt-service_rs
+system        2511     1   10921156   6344 binder_thread_read  0 S android.hardware.gatekeeper-service-qti
+system        2546     1   11176108   7420 do_epoll_wait       0 S vendor.dpmd
+root          2613     1   11204376   7820 futex_wait_queue    0 S miuibooster
+system        2625     1   10972952   8476 binder_thread_read  0 S perfservice
+system        2637     1   11000632   6424 binder_thread_read  0 S wifidisplayhalservice
+system        2773     1   10843724   6272 binder_thread_read  0 S vendor.xiaomi.hardware.mediaeventgatherservice-service
+radio         2838     1   10955488   4564 do_select           0 S qti
+system        2902     1   10954792   6548 futex_wait_queue    0 S qcc-vendor
+system        2962     1   10884136   6288 binder_thread_read  0 S vendor.qti.hardware.soter-service
+root          2964     1   10952808   6000 binder_thread_read  0 S displayfeature
+system        2969     1   11392228  12280 binder_thread_read  0 S vendor.xiaomi.sensor.citsensorservice.aidl
+root          5416     2          0      0 scheduler_thread    0 S [scheduler_thread]
+u0_a151       5562  2579   15863536 124016 do_epoll_wait       0 S com.qti.phone
+system        5770  2579   15763832 119108 do_epoll_wait       0 S vendor.qti.frameworks.utils
+u0_a115       5803  2579   15889648 124732 do_epoll_wait       0 S .qtidataservices
+u0_a224       5837  2579   15519996 118732 do_epoll_wait       0 S vendor.qti.bluetooth.xpan
+u0_a235       5894  2579   15617736 122312 do_epoll_wait       0 S com.qti.qcc
+system        7520     1   10863016   6352 binder_thread_read  0 S vendor.qti.hardware.alarm-service
+system        8393     1   10990372   6848 binder_thread_read  0 S vendor.xiaomi.hardware.mitrustedui-service
+system       10160  2579   15556144 120324 do_epoll_wait       0 S com.qualcomm.qti.services.systemhelper:systemhelper_service
+system       13359  2579   16064264 167492 do_epoll_wait       0 S com.miui.powerkeeper
+
+===== ANDROID SERVICES =====
+17	SchedBoostService: []
+49	android.hardware.camera.provider.ICameraProvider/vendor_qti/0: [android.hardware.camera.provider.ICameraProvider]
+65	android.hardware.media.c2.IComponentStore/vendor0_software: [android.hardware.media.c2.IComponentStore]
+68	android.hardware.power.IPower/default: [android.hardware.power.IPower]
+97	android.hardware.thermal.IThermal/default: [android.hardware.thermal.IThermal]
+104	android.media.audio.IHalAdapterVendorExtension/default: [android.media.audio.IHalAdapterVendorExtension]
+150	color_display: [android.hardware.display.IColorDisplayManager]
+172	display: [android.hardware.display.IDisplayManager]
+173	display.smomoservice: [android.display.ISmomoService]
+174	displayfeature: [miui.hardware.display.IDisplayFeatureManager]
+177	dpmservice: [com.qti.dpm.IDpmServiceApi]
+194	game: [android.app.IGameManagerService]
+213	iorapd: [xiaomi.launch_boost.readahead.ILbReadahead]
+266	miui.powerkeeper.PerfEngService: [com.miui.powerkeeper.perfengine.IPerfEngInterface]
+275	miui.whetstone.power: [miui.whetstone.power]
+281	miuiboosterservice: [com.miui.performance.IMiuiBoosterManager]
+306	performance_hint: [android.os.IHintManager]
+307	perfshielder: [com.android.internal.app.IPerfShielder]
+316	power: [android.os.IPowerManager]
+317	powerstats: [android.os.IPowerStatsService]
+322	qti.radio.extphone: [org.codeaurora.internal.IExtTelephony]
+352	smartpower: [miui.smartpower.ISmartPowerManager]
+379	thermalqos: [miui.thermalqos.IMiThermalQosManager]
+380	thermalservice: [android.os.IThermalService]
+396	vendor.dolby.dms.IDms/default: [vendor.dolby.dms.IDms]
+397	vendor.dolby.dvs.IDvs/default: [vendor.dolby.dvs.IDvs]
+398	vendor.nxp.nxpnfc_aidl.INxpNfc/default: [vendor.nxp.nxpnfc_aidl.INxpNfc]
+399	vendor.perfservice: [com.qualcomm.qti.IPerfManager]
+400	vendor.qspmsvc: [Qspmsvc]
+401	vendor.qti.ImsRtpService.IRTPService/ImsRtpService: [vendor.qti.ImsRtpService.IRTPService]
+402	vendor.qti.MemHal.IMemHal/default: [vendor.qti.MemHal.IMemHal]
+403	vendor.qti.data.dmapconsent.IService/default: [vendor.qti.data.dmapconsent.IService]
+404	vendor.qti.data.factoryservice.IFactory/default: [vendor.qti.data.factoryservice.IFactory]
+405	vendor.qti.data.ntn.IQmsSatelliteService/default: [vendor.qti.data.ntn.IQmsSatelliteService]
+406	vendor.qti.data.qmsservice.IQmsService: [vendor.qti.data.qmsservice.IQmsService]
+407	vendor.qti.data.txpwrservice.ITxPwrService/default: [vendor.qti.data.txpwrservice.ITxPwrService]
+408	vendor.qti.diaghal.Idiag/default: [vendor.qti.diaghal.Idiag]
+409	vendor.qti.gnss.ILocAidlGnss/default: [vendor.qti.gnss.ILocAidlGnss]
+410	vendor.qti.hardware.ListenSoundModelAidl.IListenSoundModel/default: [vendor.qti.hardware.ListenSoundModelAidl.IListenSoundModel]
+411	vendor.qti.hardware.agm.IAGM/default: [vendor.qti.hardware.agm.IAGM]
+412	vendor.qti.hardware.alarm.IAlarm/default: [vendor.qti.hardware.alarm.IAlarm]
+413	vendor.qti.hardware.bluetooth.xpanprovider.IXpanProvider/default: [vendor.qti.hardware.bluetooth.xpanprovider.IXpanProvider]
+414	vendor.qti.hardware.bluetooth_sar.IBluetoothSar/default: [vendor.qti.hardware.bluetooth_sar.IBluetoothSar]
+415	vendor.qti.hardware.bttpi.IBtTpi/default: [vendor.qti.hardware.bttpi.IBtTpi]
+416	vendor.qti.hardware.cacertaidlservice.IService/default: [vendor.qti.hardware.cacertaidlservice.IService]
+417	vendor.qti.hardware.capabilityconfigstore.ICapabilityConfigStore/default: [vendor.qti.hardware.capabilityconfigstore.ICapabilityConfigStore]
+418	vendor.qti.hardware.data.connectionaidl.IDataConnection/slot1: [vendor.qti.hardware.data.connectionaidl.IDataConnection]
+419	vendor.qti.hardware.data.connectionaidl.IDataConnection/slot2: [vendor.qti.hardware.data.connectionaidl.IDataConnection]
+420	vendor.qti.hardware.data.connectionfactory.IFactory/slot0: [vendor.qti.hardware.data.connectionfactory.IFactory]
+421	vendor.qti.hardware.data.connectionfactory.IFactory/slot1: [vendor.qti.hardware.data.connectionfactory.IFactory]
+422	vendor.qti.hardware.data.iwlandata.IIWlan/slot1: [vendor.qti.hardware.data.iwlandata.IIWlan]
+423	vendor.qti.hardware.data.iwlandata.IIWlan/slot2: [vendor.qti.hardware.data.iwlandata.IIWlan]
+424	vendor.qti.hardware.display.aiqe.IDisplayAiqe/default: [vendor.qti.hardware.display.aiqe.IDisplayAiqe]
+425	vendor.qti.hardware.display.config.IDisplayConfig/default: [vendor.qti.hardware.display.config.IDisplayConfig]
+426	vendor.qti.hardware.dpmaidlservice.IDpmService/default: [vendor.qti.hardware.dpmaidlservice.IDpmService]
+427	vendor.qti.hardware.dsp.IDspService/default: [vendor.qti.hardware.dsp.IDspService]
+428	vendor.qti.hardware.fingerprint.IQfpExtendedFingerprint/default: [vendor.qti.hardware.fingerprint.IQfpExtendedFingerprint]
+429	vendor.qti.hardware.fm.IFmHci/default: [vendor.qti.hardware.fm.IFmHci]
+430	vendor.qti.hardware.minkipcbinder.IMinkServer/default: [vendor.qti.hardware.minkipcbinder.IMinkServer]
+431	vendor.qti.hardware.mwqemadapteraidlservice.IMwqemAdapter/MwqemAdapter: [vendor.qti.hardware.mwqemadapteraidlservice.IMwqemAdapter]
+432	vendor.qti.hardware.pal.IPAL/default: [vendor.qti.hardware.pal.IPAL]
+433	vendor.qti.hardware.paleventnotifier.IPALEventNotifier/default: [vendor.qti.hardware.paleventnotifier.IPALEventNotifier]
+434	vendor.qti.hardware.perf2.IPerf/default: [vendor.qti.hardware.perf2.IPerf]
+435	vendor.qti.hardware.power.powermodule.IPowerModule/default: [vendor.qti.hardware.power.powermodule.IPowerModule]
+436	vendor.qti.hardware.qasr.IQasr/default: [vendor.qti.hardware.qasr.IQasr]
+437	vendor.qti.hardware.qseecom.IQSEECom/default: [vendor.qti.hardware.qseecom.IQSEECom]
+438	vendor.qti.hardware.qspa.IQspa/default: [vendor.qti.hardware.qspa.IQspa]
+439	vendor.qti.hardware.radio.am.IQcRilAudio/slot1: [vendor.qti.hardware.radio.am.IQcRilAudio]
+440	vendor.qti.hardware.radio.am.IQcRilAudio/slot2: [vendor.qti.hardware.radio.am.IQcRilAudio]
+441	vendor.qti.hardware.radio.atfwd.IAtFwd/AtFwdAidl: [vendor.qti.hardware.radio.atfwd.IAtFwd]
+442	vendor.qti.hardware.radio.ims.IImsRadio/imsradio0: [vendor.qti.hardware.radio.ims.IImsRadio]
+443	vendor.qti.hardware.radio.ims.IImsRadio/imsradio1: [vendor.qti.hardware.radio.ims.IImsRadio]
+444	vendor.qti.hardware.radio.internal.deviceinfo.IDeviceInfo/deviceinfo: [vendor.qti.hardware.radio.internal.deviceinfo.IDeviceInfo]
+445	vendor.qti.hardware.radio.lpa.IUimLpa/UimLpa0: [vendor.qti.hardware.radio.lpa.IUimLpa]
+446	vendor.qti.hardware.radio.lpa.IUimLpa/UimLpa1: [vendor.qti.hardware.radio.lpa.IUimLpa]
+447	vendor.qti.hardware.radio.qcrilhook.IQtiOemHook/oemhook0: [vendor.qti.hardware.radio.qcrilhook.IQtiOemHook]
+448	vendor.qti.hardware.radio.qcrilhook.IQtiOemHook/oemhook1: [vendor.qti.hardware.radio.qcrilhook.IQtiOemHook]
+449	vendor.qti.hardware.radio.qtiradio.IQtiRadioStable/slot1: [vendor.qti.hardware.radio.qtiradio.IQtiRadio]
+450	vendor.qti.hardware.radio.qtiradio.IQtiRadioStable/slot2: [vendor.qti.hardware.radio.qtiradio.IQtiRadio]
+451	vendor.qti.hardware.radio.qtiradioconfig.IQtiRadioConfig/default: [vendor.qti.hardware.radio.qtiradioconfig.IQtiRadioConfig]
+452	vendor.qti.hardware.radio.uim.IUim/Uim0: [vendor.qti.hardware.radio.uim.IUim]
+453	vendor.qti.hardware.radio.uim.IUim/Uim1: [vendor.qti.hardware.radio.uim.IUim]
+454	vendor.qti.hardware.radio.uim_remote_client.IUimRemoteServiceClient/uimRemoteClient0: [vendor.qti.hardware.radio.uim_remote_client.IUimRemoteServiceClient]
+455	vendor.qti.hardware.radio.uim_remote_client.IUimRemoteServiceClient/uimRemoteClient1: [vendor.qti.hardware.radio.uim_remote_client.IUimRemoteServiceClient]
+456	vendor.qti.hardware.radio.uim_remote_server.IUimRemoteServiceServer/uimRemoteServer0: [vendor.qti.hardware.radio.uim_remote_server.IUimRemoteServiceServer]
+457	vendor.qti.hardware.radio.uim_remote_server.IUimRemoteServiceServer/uimRemoteServer1: [vendor.qti.hardware.radio.uim_remote_server.IUimRemoteServiceServer]
+458	vendor.qti.hardware.secureprocessor.device.ISecureProcessor/qti-tee: [vendor.qti.hardware.secureprocessor.device.ISecureProcessor]
+459	vendor.qti.hardware.secureprocessor.device.ISecureProcessor/qti-tvm: [vendor.qti.hardware.secureprocessor.device.ISecureProcessor]
+460	vendor.qti.hardware.sensorscalibrate.ISensorsCalibrate/default: [vendor.qti.hardware.sensorscalibrate.ISensorsCalibrate]
+461	vendor.qti.hardware.servicetrackeraidl.IServicetracker/default: [vendor.qti.hardware.servicetrackeraidl.IServicetracker]
+462	vendor.qti.hardware.soter.ISoter/default: [vendor.qti.hardware.soter.ISoter]
+463	vendor.qti.hardware.systemhelperaidl.ISystemEvent/default: [vendor.qti.hardware.systemhelperaidl.ISystemEvent]
+464	vendor.qti.hardware.systemhelperaidl.ISystemResource/default: [vendor.qti.hardware.systemhelperaidl.ISystemResource]
+465	vendor.qti.hardware.systemhelperaidl.ISystemTUICallback/default: [vendor.qti.hardware.systemhelperaidl.ISystemTUICallback]
+466	vendor.qti.hardware.trustedui.ITrustedInput/default: [vendor.qti.hardware.trustedui.ITrustedInput]
+467	vendor.qti.hardware.trustedui.ITrustedUI/default: [vendor.qti.hardware.trustedui.ITrustedUI]
+468	vendor.qti.hardware.vpp.IVppService/default: [vendor.qti.hardware.vpp.IVppService]
+469	vendor.qti.hardware.wifi.supplicant.ISupplicantVendor/default: [vendor.qti.hardware.wifi.supplicant.ISupplicantVendor]
+470	vendor.qti.hardware.wifidisplaysession_aidl.IWifiDisplaySession/default: [vendor.qti.hardware.wifidisplaysession_aidl.IWifiDisplaySession]
+471	vendor.qti.hardware.wifidisplaysession_aidl.IWifiDisplaySessionAudioTrack/default: [vendor.qti.hardware.wifidisplaysession_aidl.IWifiDisplaySessionAudioTrack]
+472	vendor.qti.hardware.wifidisplaysession_aidl.IWifiDisplaySessionImageTrack/default: [vendor.qti.hardware.wifidisplaysession_aidl.IWifiDisplaySessionImageTrack]
+473	vendor.qti.hardware.wifidisplaysession_aidl.IWifiDisplaySessionVideoTrack/default: [vendor.qti.hardware.wifidisplaysession_aidl.IWifiDisplaySessionVideoTrack]
+474	vendor.qti.ims.datachannelservice.IDataChannelService/default: [vendor.qti.ims.datachannelservice.IDataChannelService]
+475	vendor.qti.ims.factoryaidlservice.IImsFactory/default: [vendor.qti.ims.factoryaidlservice.IImsFactory]
+476	vendor.qti.ims.imscmaidlservice.IImsCmService/default: [vendor.qti.ims.imscmaidlservice.IImsCmService]
+477	vendor.qti.ims.uceaidlservice.IUceService/default: [vendor.qti.ims.uceaidlservice.IUceService]
+478	vendor.qti.qccsyshal_aidl.IQccsyshal/default: [vendor.qti.qccsyshal_aidl.IQccsyshal]
+479	vendor.qti.qccvndhal_aidl.IQccvndhal/qccvndhal: [vendor.qti.qccvndhal_aidl.IQccvndhal]
+480	vendor.qti.qesdhalaidl.IQesdhal/default: [vendor.qti.qesdhalaidl.IQesdhal]
+481	vendor.qti.qesdsys.IQesdSys/default: [vendor.qti.qesdsys.IQesdSys]
+482	vendor.qti.qhcp.IQHDC/default: [vendor.qti.qhcp.IQHDC]
+483	vendor.qti.qspmhal.IQspmhal/default: [vendor.qti.qspmhal.IQspmhal]
+484	vendor.qti.qvirt.IVirtualizationService/default: [vendor.qti.qvirt.IVirtualizationService]
+485	vendor.qti.sla.service.ISlaAIDLService/default: [vendor.qti.sla.service.ISlaAIDLService]
+486	vendor.qti.snapdragonServices.ISnapdragonServices/default: [vendor.qti.snapdragonServices.ISnapdragonServices]
+487	vendor.qti.syshealthmon.ISysHealthMon/default: [vendor.qti.syshealthmon.ISysHealthMon]
+488	vendor.xiaomi.aidl.minet.IMiNetAIDLService/default: [vendor.xiaomi.aidl.minet.IMiNetAIDLService]
+489	vendor.xiaomi.aidl.miwill.IMiwillAIDLService/default: [vendor.xiaomi.aidl.miwill.IMiwillAIDLService]
+490	vendor.xiaomi.hardware.aidl.intentaware.IIntentAwareService/default: [vendor.xiaomi.hardware.aidl.intentaware.IIntentAwareService]
+491	vendor.xiaomi.hardware.aidl.mtdservice.IMTService/default: [vendor.xiaomi.hardware.aidl.mtdservice.IMTService]
+492	vendor.xiaomi.hardware.aidl.tidaservice.ITidaService/default: [vendor.xiaomi.hardware.aidl.tidaservice.ITidaService]
+493	vendor.xiaomi.hardware.aidlbgservice.IBGService/default: [vendor.xiaomi.hardware.aidlbgservice.IBGService]
+494	vendor.xiaomi.hardware.aon.IAlwaysOn/miaonservicehal: [vendor.xiaomi.hardware.aon.IAlwaysOn]
+495	vendor.xiaomi.hardware.batteryantiaging.IBatteryAntiAging/default: [vendor.xiaomi.hardware.batteryantiaging.IBatteryAntiAging]
+496	vendor.xiaomi.hardware.blackbox.IBlackboxImpl/default: [vendor.xiaomi.hardware.blackbox.IBlackboxImpl]
+497	vendor.xiaomi.hardware.camera.synthetic.IVirtualCameraRegistrar/default: [vendor.xiaomi.hardware.camera.synthetic.IVirtualCameraRegistrar]
+498	vendor.xiaomi.hardware.cld_aidl.ICld/default: [vendor.xiaomi.hardware.cld_aidl.ICld]
+499	vendor.xiaomi.hardware.display.mihwcextension.IMiHwcExtension/default: [vendor.xiaomi.hardware.display.mihwcextension.IMiHwcExtension]
+500	vendor.xiaomi.hardware.displayfeature_aidl.IDisplayFeature/default: [vendor.xiaomi.hardware.displayfeature_aidl.IDisplayFeature]
+501	vendor.xiaomi.hardware.fbo.IFbo/default: [vendor.xiaomi.hardware.fbo.IFbo]
+502	vendor.xiaomi.hardware.fingerprintextension.IXiaomiFingerprint/default: [vendor.xiaomi.hardware.fingerprintextension.IXiaomiFingerprint]
+503	vendor.xiaomi.hardware.fx.tunnel.IMiFxTunnel/default: [vendor.xiaomi.hardware.fx.tunnel.IMiFxTunnel]
+504	vendor.xiaomi.hardware.mediaeventgatherservice.IMediaGather/default: [vendor.xiaomi.hardware.mediaeventgatherservice.IMediaGather]
+505	vendor.xiaomi.hardware.mfidoca.IFidoService/default: [vendor.xiaomi.hardware.mfidoca.IFidoService]
+506	vendor.xiaomi.hardware.micharge.IMiCharge/default: [vendor.xiaomi.hardware.micharge.IMiCharge]
+507	vendor.xiaomi.hardware.mimd2.IMimd/default: [vendor.xiaomi.hardware.mimd2.IMimd]
+508	vendor.xiaomi.hardware.miperf2.IMiPerf/default: [vendor.xiaomi.hardware.miperf2.IMiPerf]
+509	vendor.xiaomi.hardware.misauth.IMiSharedAuth/default: [vendor.xiaomi.hardware.misauth.IMiSharedAuth]
+510	vendor.xiaomi.hardware.misys.common.IHypSysIntl/default: [vendor.xiaomi.hardware.misys.common.IHypSysIntl]
+511	vendor.xiaomi.hardware.misys.common.IMiSysImpl/default: [vendor.xiaomi.hardware.misys.common.IMiSysImpl]
+512	vendor.xiaomi.hardware.mitrustedui.IMiTrustedUIListener/default: [vendor.xiaomi.hardware.mitrustedui.IMiTrustedUIListener]
+513	vendor.xiaomi.hardware.mitrustedui.IMiTrustedUIService/default: [vendor.xiaomi.hardware.mitrustedui.IMiTrustedUIService]
+514	vendor.xiaomi.hardware.mlipay.IMlipayService/default: [vendor.xiaomi.hardware.mlipay.IMlipayService]
+515	vendor.xiaomi.hardware.mrm.IMiCertificate/default: [vendor.xiaomi.hardware.mrm.IMiCertificate]
+516	vendor.xiaomi.hardware.mrm.IMrm/default: [vendor.xiaomi.hardware.mrm.IMrm]
+517	vendor.xiaomi.hardware.mrm.IMrmRemoteAuth/default: [vendor.xiaomi.hardware.mrm.IMrmRemoteAuth]
+518	vendor.xiaomi.hardware.otrpagent2.IOTrPAgent/default: [vendor.xiaomi.hardware.otrpagent2.IOTrPAgent]
+519	vendor.xiaomi.hardware.quickcamera.IQuickCameraService/default: [vendor.xiaomi.hardware.quickcamera.IQuickCameraService]
+520	vendor.xiaomi.hardware.swap.ISwap/default: [vendor.xiaomi.hardware.swap.ISwap]
+521	vendor.xiaomi.hardware.videoservice.IVideoService/default: [vendor.xiaomi.hardware.videoservice.IVideoService]
+522	vendor.xiaomi.hardware.vsimapp.IVSIMService/default: [vendor.xiaomi.hardware.vsimapp.IVSIMService]
+523	vendor.xiaomi.hw.touchfeature.ITouchFeature/default: [vendor.xiaomi.hw.touchfeature.ITouchFeature]
+524	vendor.xiaomi.modem.qms.IMiQms/default: [vendor.xiaomi.modem.qms.IMiQms]
+525	vendor.xiaomi.sensor.citsensorservice.ICitSensorService/default: [vendor.xiaomi.sensor.citsensorservice.ICitSensorService]
+543	xiaomi.NetworkBoostServiceManager: [com.xiaomi.NetworkBoost.IAIDLMiuiNetworkBoost]
+544	xiaomi.SLAService: [com.xiaomi.NetworkBoost.slaservice.IAIDLSLAService]

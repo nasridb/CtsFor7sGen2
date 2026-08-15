@@ -2,191 +2,212 @@
 
 #include "LibUtils.hpp"
 #include "Function.hpp"
+#include "JsonConfig.hpp"
+#include <poll.h>
+#include <sys/timerfd.h>
 
 class Schedule {
 private:
-    static constexpr const char* configPath = "/sdcard/Android/CTS/mode.txt";
-    static constexpr const char* jsonPath = "/sdcard/Android/CTS/config.json";
+    static constexpr const char* stateDirectory = "/sdcard/Android/ctsFor8sGen4";
     static constexpr const char* cpusetEventPath = "/dev/cpuset/top-app";
-    static constexpr const char* onlinePath = "/sys/devices/system/cpu/cpu%d/online";
-    static constexpr const char* SchedParamPath = "/sys/devices/system/cpu/cpufreq/policy%d/%s/%s";
-    static constexpr const char* GovernorPath = "/sys/devices/system/cpu/cpufreq/policy%d/scaling_governor";
-    static constexpr const char* MinFreqPath = "/sys/devices/system/cpu/cpufreq/policy%d/scaling_min_freq";
-    static constexpr const char* MaxFreqPath = "/sys/devices/system/cpu/cpufreq/policy%d/scaling_max_freq";
 
     std::vector<thread> threads;
-
     Function function;
-    JsonConfig conf;
+    JsonConfig configLoader;
+    Config::ConfigSnapshot config;
     Logger logger;
     Utils utils;
+    bool boostActive = false;
 
-    bool cpuBoost = false;
-    
-    char temp[256];
-public:
-    Schedule& operator=(Schedule&&) = delete;
+    void applyConfig() {
+        Config::ConfigSnapshot candidate;
+        if (!configLoader.readConfig(candidate)) {
+            logger.Warn("配置更新失败 继续使用上一份有效配置");
+            return;
+        }
 
-    Schedule() {
-        Init();
-        threads.emplace_back(thread(&Schedule::configTriggerTask, this));
-        threads.emplace_back(thread(&Schedule::jsonTriggerTask, this));
-        threads.emplace_back(thread(&Schedule::cpuSetTriggerTask, this));
+        config = std::move(candidate);
+        logger.setLogLevel(config.meta.loglevel);
+        function.applyStatic(config);
+        function.applyMode(config);
     }
 
-    void FreqWriter(const int Policy, const string_t MinFreq, const string_t MaxFreq, const string_t Governor) {
-        FastSnprintf(temp, sizeof(temp), MinFreqPath, Policy);
-        utils.FileWrite(temp, MinFreq);
-        logger.Debug("CPU簇: %d 最小频率: %s", Policy, MinFreq.c_str());
-
-        FastSnprintf(temp, sizeof(temp), MaxFreqPath, Policy);
-        utils.FileWrite(temp, MaxFreq);
-        logger.Debug("CPU簇: %d 最大频率: %s", Policy, MaxFreq.c_str());
-
-        FastSnprintf(temp, sizeof(temp), GovernorPath, Policy);
-        utils.FileWrite(temp, Governor);
-        logger.Debug("CPU簇: %d 调速器: %s", Policy, Governor.c_str());
-    }
-
-    void Boost() {
-        for (int i = 0; i <= 3; i++) {
-            if (Policy::CpuPolicy[i] == -1) continue;
-            FreqWriter(Policy::CpuPolicy[i], Performances::MinFreq[i], 
-                    LaunchBoost::BoostFreq[i], Performances::CpuGovernor[i]);
-            utils.sleep_ms(LaunchBoost::boost_rate_limit_ms);
+    void armBoostTimer(int timerFd) {
+        itimerspec timer{};
+        const int durationMs = config.function.launchBoost.durationMs;
+        timer.it_value.tv_sec = durationMs / 1000;
+        timer.it_value.tv_nsec = (durationMs % 1000) * 1000000L;
+        if (timerfd_settime(timerFd, 0, &timer, nullptr) < 0) {
+            logger.Warn("LaunchBoost计时器启动失败: %d(%s)", errno, strerror(errno));
         }
     }
 
-    void Release() {
-        for (int i = 0; i <= 3; i++) {
-            if (Policy::CpuPolicy[i] == -1) continue;
-            FreqWriter(Policy::CpuPolicy[i], Performances::MinFreq[i], 
-                    Performances::MaxFreq[i], Performances::CpuGovernor[i]);
-        }
-        function.FeasFunc(false);
+    void cancelBoost(int timerFd) {
+        itimerspec timer{};
+        timerfd_settime(timerFd, 0, &timer, nullptr);
+        boostActive = false;
     }
 
-    void Reset() {
-        for (int i = 0; i <= 3; i++) {
-            if (Policy::CpuPolicy[i] == -1) continue;
-            FreqWriter(Policy::CpuPolicy[i], "0", "2147483647", 
-                    function.checkQcom() ? "walt" : "sugov_ext");
+    void triggerBoost(int timerFd) {
+        if (!config.function.launchBoost.enable || timerFd < 0) return;
+        if (!boostActive) {
+            function.applyBoost(config);
+            boostActive = true;
+            logger.Debug("前台进程已切换 已触发LaunchBoost");
         }
-        function.FeasFunc(true);
+        armBoostTimer(timerFd);
     }
 
-    void release() {
-        logger.Info("情景模式: %s 已启用", conf.mode.c_str());
-        if (cpuBoost) {
-            Boost();
-            cpuBoost = false;
-        } else if (conf.mode == "fast" && OfficialMode::enable) {
-            Reset();
-        } else {
-            Release();
+    void releaseBoost(int timerFd) {
+        std::uint64_t expirations = 0;
+        if (read(timerFd, &expirations, sizeof(expirations)) < 0 && errno != EAGAIN) {
+            logger.Warn("LaunchBoost计时器读取失败: %d(%s)", errno, strerror(errno));
         }
+        if (!boostActive) return;
+        boostActive = false;
+        function.applyMode(config);
+        logger.Debug("LaunchBoost已到期 当前模式已恢复");
     }
 
-    void online() {
-        for (int i = 0; i <= 7; i++) {
-            FastSnprintf(temp, sizeof(temp), onlinePath, i);
-            utils.WriteInt(temp, Performances::Online[i]);
-            logger.Debug("核心: %d %s", i, Performances::Online[i] ? "开启" : "关闭");
-        }
+    bool isStateFileEvent(const inotify_event& event) const {
+        if (event.len == 0) return false;
+        return !strcmp(event.name, "config.json") || !strcmp(event.name, "mode.txt");
     }
 
-    void SchedParam() {
-        for (int i = 0; i <= 3; i++) {
-            for (int j = 1; j <= 12; j++) {
-                if (Policy::CpuPolicy[i] == -1 || conf.schedParam[i].Name[j].empty()) continue;
-                FastSnprintf(temp, sizeof(temp), SchedParamPath, Policy::CpuPolicy[i], Performances::CpuGovernor[i].c_str(), conf.schedParam[i].Name[j].c_str());
-                utils.FileWrite(temp, conf.schedParam[i].Value[j].c_str());
-                logger.Debug("CPU簇: %d 调速器参数: %d 名称: %s 值: %s", Policy::CpuPolicy[i], j, conf.schedParam[i].Name[j].c_str(), conf.schedParam[i].Value[j].c_str());
+    bool isTopAppEvent(const inotify_event& event) const {
+        if (!(event.mask & (IN_CLOSE_WRITE | IN_MODIFY))) return false;
+        if (event.len == 0) return true;
+        return !strcmp(event.name, "tasks") || !strcmp(event.name, "cgroup.procs");
+    }
+
+    void eventLoop() {
+        const int inotifyFd = inotify_init1(IN_CLOEXEC | IN_NONBLOCK);
+        if (inotifyFd < 0) {
+            logger.Error("初始化事件监听失败: %d(%s)", errno, strerror(errno));
+            return;
+        }
+
+        const uint32_t stateMask = IN_CLOSE_WRITE | IN_MOVED_TO | IN_CREATE;
+        const int stateWatch = inotify_add_watch(inotifyFd, stateDirectory, stateMask);
+        if (stateWatch < 0) {
+            logger.Error("监听配置目录失败: %d(%s)", errno, strerror(errno));
+            close(inotifyFd);
+            return;
+        }
+
+        int cpusetWatch = -1;
+        if (config.function.launchBoost.enable) {
+            cpusetWatch = inotify_add_watch(inotifyFd, cpusetEventPath,
+                                            IN_CLOSE_WRITE | IN_MODIFY);
+            if (cpusetWatch < 0) {
+                logger.Warn("监听顶层应用切换失败 LaunchBoost暂不可用: %d(%s)",
+                            errno, strerror(errno));
+            } else {
+                logger.Info("监听顶层应用切换事件成功");
             }
         }
-    }
 
-    void configTriggerTask() {
-        sleep(2);
-        while (true) {
-            utils.InotifyMain(configPath, IN_CLOSE_WRITE);
-            conf.readConfig();
-            release();
-            SchedParam();
-            online();
+        const int timerFd = timerfd_create(CLOCK_MONOTONIC, TFD_CLOEXEC | TFD_NONBLOCK);
+        if (timerFd < 0) {
+            logger.Warn("创建LaunchBoost计时器失败: %d(%s)", errno, strerror(errno));
         }
-    }
 
-    void jsonTriggerTask() {
-        sleep(2);
-        while (true) {
-            utils.InotifyMain(jsonPath, IN_CLOSE_WRITE);
-            conf.readConfig();
-            logger.setLogLevel(Meta::loglevel);
-            function.AllFunC();
-        }
-    }
-
-    void cpuSetTriggerTask() {
-        if (!LaunchBoost::enable) return;
-        constexpr int TRIGGER_BUF_SIZE = 8192;
-        sleep(1);
+        pollfd descriptors[2] = {
+            { inotifyFd, POLLIN, 0 },
+            { timerFd, POLLIN, 0 },
+        };
+        char events[8192];
 
         while (true) {
-            const int fd = inotify_init();
-            if (fd < 0) {
-                fprintf(stderr, "同步事件: 0xB1 (1/3)失败: [%d]:[%s]", errno, strerror(errno));
-                exit(-1);
+            const int ready = poll(descriptors, 2, -1);
+            if (ready < 0) {
+                if (errno == EINTR) continue;
+                logger.Error("事件循环异常: %d(%s)", errno, strerror(errno));
+                break;
             }
 
-            const int wd = inotify_add_watch(fd, cpusetEventPath, IN_ALL_EVENTS);
-            
-            if (wd < 0) {
-                fprintf(stderr, "同步事件: 0xB1 (2/3)失败: [%d]:[%s]", errno, strerror(errno));
-                exit(-1);
+            if (timerFd >= 0 && (descriptors[1].revents & POLLIN)) {
+                releaseBoost(timerFd);
             }
 
-            logger.Info("监听顶层应用切换事件成功");
-
-            char buf[TRIGGER_BUF_SIZE];
-            while (read(fd, buf, TRIGGER_BUF_SIZE) > 0) {
-                cpuBoost = true;
-                release();
-                logger.Debug("前台进程已切换 已触发LaunchBoost");
-                utils.sleep_ms(500); // 防抖
+            if (!(descriptors[0].revents & POLLIN)) continue;
+            const ssize_t length = read(inotifyFd, events, sizeof(events));
+            if (length < 0) {
+                if (errno == EAGAIN || errno == EINTR) continue;
+                logger.Error("读取调度事件失败: %d(%s)", errno, strerror(errno));
+                break;
             }
 
-            inotify_rm_watch(fd, wd);
-            close(fd);
+            bool reload = false;
+            bool boost = false;
+            for (ssize_t offset = 0; offset < length;) {
+                const auto* event = reinterpret_cast<const inotify_event*>(events + offset);
+                if (event->wd == stateWatch && isStateFileEvent(*event)) reload = true;
+                if (event->wd == cpusetWatch && isTopAppEvent(*event)) boost = true;
+                offset += sizeof(inotify_event) + event->len;
+            }
 
+            if (reload) {
+                if (timerFd >= 0) cancelBoost(timerFd);
+                applyConfig();
+
+                const bool needsCpusetWatch = config.function.launchBoost.enable;
+                if (needsCpusetWatch && cpusetWatch < 0) {
+                    cpusetWatch = inotify_add_watch(inotifyFd, cpusetEventPath,
+                                                    IN_CLOSE_WRITE | IN_MODIFY);
+                } else if (!needsCpusetWatch && cpusetWatch >= 0) {
+                    inotify_rm_watch(inotifyFd, cpusetWatch);
+                    cpusetWatch = -1;
+                }
+            }
+            if (boost && !reload) triggerBoost(timerFd);
+        }
+
+        if (timerFd >= 0) close(timerFd);
+        close(inotifyFd);
+    }
+
+    void eventTask() {
+        while (true) {
+            eventLoop();
+            sleep(1);
+            logger.Warn("正在重新建立调度事件监听");
         }
     }
 
-    void Init() {
-        char buf[256] = { 0 };
-        if (!utils.popenRead("pidof CpuTurboScheduler", buf, sizeof(buf))) {
+    void init() {
+        char processes[256] = { 0 };
+        if (!utils.popenRead("pidof ctsFor8sGen4", processes, sizeof(processes))) {
             logger.Error("进程检测失败");
             exit(-1);
         }
 
-        auto ptr = strchr(buf, ' ');
-
-        if (ptr) {
-            logger.Error("CTS调度已经在运行(pid: %s), 当前进程(pid:%d)即将退出", buf, getpid());
-            printf("\n!!! \n!!! CTS调度已经在运行(pid: %s), 当前进程(pid:%d)即将退出 \n!!!\n\n", buf, getpid());
+        if (strchr(processes, ' ')) {
+            logger.Error("CTS调度已经在运行(pid: %s), 当前进程(pid:%d)即将退出",
+                         processes, getpid());
             exit(-1);
         }
 
         logger.clear_log();
-        conf.readConfig();
-        logger.setLogLevel(Meta::loglevel);
-        logger.Info("名称: %s", Meta::name.c_str());
-        logger.Info("版本: %d", Meta::version);
-        logger.Info("作者: %s", Meta::author.c_str());
-        logger.Info("日志等级: %s", Meta::loglevel.c_str());
-        function.AllFunC();
-        release();
-        online();
-        SchedParam();
+        if (!configLoader.readConfig(config)) {
+            logger.Error("初始化配置失败");
+            exit(-1);
+        }
+
+        logger.setLogLevel(config.meta.loglevel);
+        logger.Info("名称: %s", config.meta.name.c_str());
+        logger.Info("版本: %d", config.meta.version);
+        logger.Info("作者: %s", config.meta.author.c_str());
+        logger.Info("日志等级: %s", config.meta.loglevel.c_str());
+        function.applyStatic(config);
+        function.applyMode(config);
+    }
+
+public:
+    Schedule& operator=(Schedule&&) = delete;
+
+    Schedule() {
+        init();
+        threads.emplace_back(thread(&Schedule::eventTask, this));
     }
 };

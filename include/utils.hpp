@@ -72,48 +72,45 @@ class Utils {
 private:
     static constexpr const char* thermalPath = "/sys/class/thermal";
     static constexpr int maxBucketSize = 32;
+
+    bool FileContentEquals(const char* filePath, const char* content, size_t size) noexcept {
+        if (size >= 1024) return false;
+        const int fd = open(filePath, O_RDONLY | O_NONBLOCK);
+        if (fd < 0) return false;
+
+        char current[1024];
+        ssize_t length = read(fd, current, sizeof(current));
+        close(fd);
+        if (length < 0) return false;
+        while (length > 0 && (current[length - 1] == '\n' || current[length - 1] == '\r')) {
+            --length;
+        }
+        return static_cast<size_t>(length) == size && !memcmp(current, content, size);
+    }
 public:
-    void FileWrite(const char* filePath, const char* content) noexcept {
+    bool FileWrite(const char* filePath, const char* content) noexcept {
+        const size_t size = static_cast<size_t>(Faststrlen(content));
+        if (FileContentEquals(filePath, content, size)) return true;
+
         int fd = open(filePath, O_WRONLY | O_NONBLOCK, 0666);
 
         if (fd < 0) {
             chmod(filePath, 0666);
-            fd = open(filePath, O_WRONLY | O_CREAT | O_NONBLOCK); 
+            fd = open(filePath, O_WRONLY | O_NONBLOCK);
         }
 
-        if (fd >= 0) {
-            write(fd, content, Faststrlen(content));
-            close(fd);
-        }
-    }
-    
-    void FileWrite(const string& filePath, const string& content) noexcept {
-        int fd = open(filePath.c_str(), O_WRONLY | O_NONBLOCK, 0666);
-
-        if (fd < 0) {
-            chmod(filePath.c_str(), 0666);
-            fd = open(filePath.c_str(), O_WRONLY | O_CREAT | O_NONBLOCK); 
-        }
-
-        if (fd >= 0) {
-            write(fd, content.data(), content.size());
-            close(fd);
-        }
+        if (fd < 0) return false;
+        const bool success = write(fd, content, size) == static_cast<ssize_t>(size);
+        close(fd);
+        return success;
     }
 
-        
-    void FileWrite(const char* filePath, const string_t& content) noexcept {
-        int fd = open(filePath, O_WRONLY | O_NONBLOCK, 0666);
+    bool FileWrite(const string& filePath, const string& content) noexcept {
+        return FileWrite(filePath.c_str(), content.c_str());
+    }
 
-        if (fd < 0) {
-            chmod(filePath, 0666);
-            fd = open(filePath, O_WRONLY | O_CREAT | O_NONBLOCK); 
-        }
-
-        if (fd >= 0) {
-            write(fd, content.data(), content.size());
-            close(fd);
-        }
+    bool FileWrite(const char* filePath, const string_t& content) noexcept {
+        return FileWrite(filePath, content.c_str());
     }
 
 
@@ -194,18 +191,10 @@ public:
         return atoi(buff);
     }
 
-    void WriteInt(const char* path, int value) noexcept {
-        auto fd = open(path, O_WRONLY);
-        if (fd < 0) {
-            chmod(path,0666);
-            fd = open(path, O_WRONLY);
-        }
-
+    bool WriteInt(const char* path, int value) noexcept {
         char tmp[16];
-        auto len = FastSnprintf(tmp, sizeof(tmp), "%d", value);
-        write(fd, tmp, len);
-        close(fd);
-        chmod(path, 0444);
+        FastSnprintf(tmp, sizeof(tmp), "%d", value);
+        return FileWrite(path, tmp);
     }
 
     int getPid(const char* processName) {

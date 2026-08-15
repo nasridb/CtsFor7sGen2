@@ -1,76 +1,88 @@
-#pragma once 
+#pragma once
 
-#include <iostream>
-#include <fstream>
 #include <string>
 #include "Json/string.hpp"
 
 using string_t = qlib::string_t;
-using bool_t = qlib::bool_t;
-
-using std::ifstream;
 
 namespace Config {
-    namespace Meta {
+    struct MetaConfig {
         string_t name;
         int version = -1;
         string_t author;
         string_t loglevel;
-    }
-    
-    namespace Policy {
-        int CpuPolicy [4] = { -1, -1, -1, -1 }; 
-    }
+    };
 
-    namespace Cpuset {
+    struct PolicyConfig {
+        int cpuPolicy[4] = { -1, -1, -1, -1 };
+    };
+
+    struct CpusetConfig {
         bool enable = false;
-        string_t top_app;
+        string_t topApp;
         string_t foreground;
         string_t background;
-        string_t system_background;
+        string_t systemBackground;
         string_t restricted;
-    }
+    };
 
-    namespace LaunchBoost {
+    struct LaunchBoostConfig {
         bool enable = false;
-        int boost_rate_limit_ms;
-        string_t BoostFreq[4];  
-    }
+        int durationMs = 0;
+        string_t boostFreq[4];
+    };
 
-    namespace OfficialMode{
+    struct SchedulerConfig {
         bool enable = false;
-    } 
+        bool energyAware = false;
+        bool schedstats = false;
+        string_t latencyNs;
+        string_t migrationCostNs;
+        string_t minGranularityNs;
+        string_t wakeupGranularityNs;
+        string_t nrMigrate;
+        string_t utilClampMin;
+        string_t utilClampMax;
+    };
 
-    namespace LoadBanlace {
+    struct UclampConfig {
         bool enable = false;
-    }
+        string_t topAppMin;
+        string_t topAppMax;
+        string_t backgroundMin;
+        string_t backgroundMax;
+        string_t systemBackgroundMin;
+        string_t systemBackgroundMax;
+    };
 
-    namespace DisableGpuBoost {
-        bool enable = false;
-    }
+    struct FunctionConfig {
+        CpusetConfig cpuset;
+        LaunchBoostConfig launchBoost;
+        SchedulerConfig scheduler;
+        UclampConfig uclamp;
+        bool officialMode = false;
+        bool loadBalancing = false;
+        bool disableGpuBoost = false;
+    };
 
-    namespace Scheduler {
-        bool enable = false;
-        bool Sched_energy_aware = false;
-        bool Sched_schedstats = false;
-        string_t Sched_latency_ns;
-        string_t Sched_migration_cost_ns;
-        string_t Sched_min_granularity_ns;
-        string_t Sched_wakeup_granularity_ns;
-        string_t Sched_nr_migrate;
-        string_t Sched_util_clamp_min;
-        string_t Sched_util_clamp_max;
-    }
-
-    namespace Performances {
-        int Online[8] = { -1, -1, -1, -1, -1, -1, -1, -1 };
-        string_t MinFreq[4];
-        string_t MaxFreq[4];
-        string_t CpuGovernor[4];
-    }
+    struct PerformanceConfig {
+        int online[8] = { -1, -1, -1, -1, -1, -1, -1, -1 };
+        string_t minFreq[4];
+        string_t maxFreq[4];
+        string_t governor[4];
+    };
 
     struct SchedParam {
-        string_t Name[24];
-        string_t Value[24];
+        string_t name[13];
+        string_t value[13];
     };
-}; 
+
+    struct ConfigSnapshot {
+        MetaConfig meta;
+        PolicyConfig policy;
+        FunctionConfig function;
+        PerformanceConfig performance;
+        SchedParam schedParam[4];
+        std::string mode;
+    };
+}

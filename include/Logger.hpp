@@ -1,11 +1,11 @@
 #pragma once 
 
-#include "Utils.hpp"
+#include "utils.hpp"
 #include "LibUtils.hpp"
 
 class Logger {
 private:
-    static constexpr const char* logpath = "/sdcard/Android/CTS/log.txt";
+    static constexpr const char* logpath = "/sdcard/Android/ctsFor8sGen4/log.txt";
 
     constexpr static int LINE_SIZE = 1024 * 32;   //  32 KiB
     char lineCache[LINE_SIZE];

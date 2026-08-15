@@ -1,0 +1,32 @@
+
+[cpu0]
+cpufreq/scaling_cur_freq = 1900800
+cpufreq/cpuinfo_cur_freq = 1900800
+
+[cpu1]
+cpufreq/scaling_cur_freq = 1900800
+cpufreq/cpuinfo_cur_freq = 1401600
+
+[cpu2]
+cpufreq/scaling_cur_freq = 480000
+cpufreq/cpuinfo_cur_freq = 480000
+
+[cpu3]
+cpufreq/scaling_cur_freq = 480000
+cpufreq/cpuinfo_cur_freq = 480000
+
+[cpu4]
+cpufreq/scaling_cur_freq = 480000
+cpufreq/cpuinfo_cur_freq = 2208000
+
+[cpu5]
+cpufreq/scaling_cur_freq = 1190400
+cpufreq/cpuinfo_cur_freq = 480000
+
+[cpu6]
+cpufreq/scaling_cur_freq = 940800
+cpufreq/cpuinfo_cur_freq = 787200
+
+[cpu7]
+cpufreq/scaling_cur_freq = 480000
+cpufreq/cpuinfo_cur_freq = 1785600

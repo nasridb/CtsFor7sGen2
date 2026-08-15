@@ -1,0 +1,17 @@
+cpu0 cpu_capacity = 569
+cpu1 cpu_capacity = 569
+cpu2 cpu_capacity = 852
+cpu3 cpu_capacity = 852
+cpu4 cpu_capacity = 852
+cpu5 cpu_capacity = 792
+cpu6 cpu_capacity = 792
+cpu7 cpu_capacity = 1024
+--- capacity-dmips-mhz ---
+cpu@0: 00000400
+cpu@100: 00000400
+cpu@200: 00000400
+cpu@300: 00000400
+cpu@400: 00000400
+cpu@500: 00000400
+cpu@600: 00000400
+cpu@700: 00000485

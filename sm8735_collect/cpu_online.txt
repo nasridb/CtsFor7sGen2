@@ -1,0 +1,8 @@
+[online]
+0-7
+[present]
+0-7
+[possible]
+0-7
+[offline]
+
