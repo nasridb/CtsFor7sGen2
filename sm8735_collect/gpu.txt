@@ -1,7 +1,0 @@
-===== KGSL =====
-
-===== KGSL VALUES =====
-
-===== DEVFREQ =====
-
-===== DEVFREQ VALUES =====
