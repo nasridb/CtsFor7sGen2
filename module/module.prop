@@ -1,7 +1,0 @@
-id=ctsFor8sGen4
-name=CTS调度 (Rust)
-version=2.0.0-rs1
-versionCode=20260101
-author=MoWei / SM8735 profile
-description=CTS调度 daemon (rewrite Rust): profil CPU per mode, auto-mode, profil per-aplikasi, restore saat berhenti
-license=GPL-3.0
